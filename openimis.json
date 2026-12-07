@@ -39,6 +39,10 @@
             "npm": "@openimis/fe-project_social_protection@https://github.com/nlgfc2024/openimis-fe-project_social_protection_js#mw/develop"
         },
         {
+            "name": "GrantManagementModule",
+            "npm": "@openimis/fe-grant_management@https://github.com/nlgfc2024/openimis-fe-grant_management_js#mw/develop"
+        },
+        {
             "name": "OpenSearchReportsModule",
             "npm": "@openimis/fe-opensearch_reports@https://github.com/openimis/openimis-fe-opensearch_reports_js#release/26.04"
         },
