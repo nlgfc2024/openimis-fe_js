@@ -31,6 +31,25 @@ module.exports = {
         moduleScopePlugin.allowedPaths.push(...sharedPackagePaths);
       }
 
+      // Development only, so several instances can run from this hub at once:
+      // OPENIMIS_LANGUAGE_PACK_DIR loads the language pack from that checkout instead of
+      // node_modules, and WEBPACK_CACHE_NAME gives each dev server its own webpack cache.
+      if (process.env.OPENIMIS_LANGUAGE_PACK_DIR) {
+        const languagePackDir = path.resolve(process.env.OPENIMIS_LANGUAGE_PACK_DIR);
+        webpackConfig.resolve.alias["@openimis/fe-coremis_language_pack"] = languagePackDir;
+        moduleScopePlugin?.allowedPaths.push(languagePackDir);
+      }
+      if (webpackConfig.cache && typeof webpackConfig.cache === "object") {
+        if (process.env.WEBPACK_CACHE_NAME) {
+          webpackConfig.cache.name = process.env.WEBPACK_CACHE_NAME;
+        }
+        // Rebuild the cache when this file changes, not only react-scripts' own config.
+        webpackConfig.cache.buildDependencies = {
+          ...webpackConfig.cache.buildDependencies,
+          craco: [__filename],
+        };
+      }
+
       // Inject environment variables explicitly
       webpackConfig.plugins.push(
         new webpack.DefinePlugin({
