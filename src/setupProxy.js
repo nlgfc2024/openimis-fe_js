@@ -11,7 +11,8 @@ module.exports = function (app) {
     Object.entries(proxyConfig).forEach(([key, value]) => {
       // Skip 'api' – we already handled it above
       const base = value.base;
-      const target = value.target;
+      // API_PROXY_TARGET points the dev server at another backend, e.g. one on another port.
+      const target = (key === 'api' && process.env.API_PROXY_TARGET) || value.target;
       const newBase = value.newBase ?? value.base;
 
       if (base && target) {
