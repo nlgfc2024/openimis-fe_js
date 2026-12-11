@@ -112,7 +112,7 @@
         },
         {
             "name": "CalculationModule",
-            "npm": "@openimis/fe-calculation@https://github.com/openimis/openimis-fe-calculation_js#release/26.04"
+            "npm": "@openimis/fe-calculation@https://github.com/nlgfc2024/openimis-fe-calculation_js#mw/develop"
         },
         {
             "name": "PolicyHolderModule",
