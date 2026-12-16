@@ -44,7 +44,7 @@
         },
         {
             "name": "OpenSearchReportsModule",
-            "npm": "@openimis/fe-opensearch_reports@https://github.com/openimis/openimis-fe-opensearch_reports_js#release/26.04"
+            "npm": "@openimis/fe-opensearch_reports@https://github.com/nlgfc2024/openimis-fe-opensearch_reports_js#mw/develop"
         },
         {
             "name": "HomeModule",
