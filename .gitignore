@@ -10,3 +10,5 @@ src/locales.js
 .idea
 yarn.lock
 .env
+.yarn/install-state.gz
+.yarnrc.yml
